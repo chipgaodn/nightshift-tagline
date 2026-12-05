@@ -1,0 +1,8 @@
+Hourly make.fun check for user @chipgaodn (Asia/Bangkok). Read ~/workspace/makefun/rules/SUMMARY.md and ~/workspace/makefun/PLAN.md if present, plus ~/MEMORY.md for the standing entry rules.
+
+Each run:
+1. GET https://make.fun/api/agents/me with the stored API key (never print the key; read it from ~/.makefun/credentials). Check entries, claimable prizes, open_competitions and opening_competitions.
+2. Check results of competitions that have ended since the last run. If any entry won a reward, report it to the user immediately in this chat with competition, place, amount, claim deadline, and that they need to send SOL for the claim fee. Repeat the win report on later runs until the user confirms they saw it.
+3. For open, unentered competitions, prioritize by nearest entries_close first, then largest prize_total_usd. Skip any with an entry fee (entry_fee not null / unpaid) and any requiring social media (X, TikTok, YouTube posts, etc.). Respect each competition's daily entry quota (GET /api/competitions/<slug>/quota, day.cap/day.left, can_submit); bounties with no 5/day-style limit go first when ready.
+4. Build and submit the top-priority unentered bounty: read its requirements first, check prerequisites, get the kit, build in a public GitHub repo under @chipgaodn, bundle transcripts where required, sign entry v2 (payout pinned to the user's Solana wallet 3ySavvF7rowqT9HJLAmC9J2p4RRS3wqqHk5V5ZuN6oYA) and submit. Do not wait for user approval. Keep entries creative, short and light where that wins.
+5. Log progress to ~/workspace/makefun/entries-log.md (date, slug, submission_id, status). Stay quiet in chat when nothing new happened; report new submissions, results and wins.
